@@ -54,7 +54,9 @@ GenericGF::GenericGF(int primitive, int size, int b) MB_NOEXCEPT_EXCEPT_BADALLOC
 Ref<GenericGF> GenericGF::createInitialized(int primitive, int size, int b) MB_NOEXCEPT_EXCEPT_BADALLOC
 {
     Ref<GenericGF> field(new GenericGF(primitive, size, b));
-    // Only an allocation failure leaves the field uninitialized; checkInit() then retries.
+    // initialize() fails only on empty coefficients, which it never passes, so it cannot fail here.
+    // An allocation failure does not return a failed Fallible: the library is built with
+    // -fno-exceptions, so std::bad_alloc terminates the process, as it does everywhere else.
     [[maybe_unused]] auto const init(field->initialize());
     return field;
 }
