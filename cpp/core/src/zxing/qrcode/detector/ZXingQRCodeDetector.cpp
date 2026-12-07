@@ -43,8 +43,6 @@
 #include "zxing/common/PerspectiveTransform.h"                        // for PerspectiveTransform
 #include "zxing/qrcode/detector/FinderPatternInfo.h"                  // for FinderPatternInfo
 
-#include <opencv2/core/fast_math.hpp>
-
 namespace math_utils = pping::common::detector::math_utils;
 
 namespace pping {
@@ -212,10 +210,10 @@ float Detector::calculateModuleSizeOneWay(Ref<ResultPoint> pattern, Ref<ResultPo
                          (int)otherPattern->getX(), (int)otherPattern->getY());
   float moduleSizeEst2 = sizeOfBlackWhiteBlackRunBothWays((int)otherPattern->getX(), (int)otherPattern->getY(),
                          (int)pattern->getX(), (int)pattern->getY());
-  if (cvIsNaN(moduleSizeEst1)) {
+  if (std::isnan(moduleSizeEst1)) {
     return moduleSizeEst2;
   }
-  if (cvIsNaN(moduleSizeEst2)) {
+  if (std::isnan(moduleSizeEst2)) {
     return moduleSizeEst1;
   }
   // Average them, and divide by 7 since we've counted the width of 3 black modules,
