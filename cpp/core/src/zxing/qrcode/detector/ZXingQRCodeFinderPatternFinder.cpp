@@ -33,7 +33,6 @@
 #include <algorithm>                                         // for sort, max
 #include <cmath>                                             // for NAN, abs, fabs, isnan, sqrt
 #include <float.h>                                           // for FLT_MAX
-#include <opencv2/core/fast_math.hpp>
 #include <stdlib.h>                                          // for size_t, abs
 
 namespace pping {
@@ -235,10 +234,10 @@ bool FinderPatternFinder::handlePossibleCenter(int* stateCount, size_t i, size_t
   int stateCountTotal = stateCount[0] + stateCount[1] + stateCount[2] + stateCount[3] + stateCount[4];
   float centerJ = centerFromEnd(stateCount, (int)j);
   float centerI = crossCheckVertical(i, (size_t)centerJ, stateCount[2], stateCountTotal);
-  if (!cvIsNaN(centerI)) {
+  if (!std::isnan(centerI)) {
     // Re-cross check
     centerJ = crossCheckHorizontal((size_t)centerJ, (size_t)centerI, stateCount[2], stateCountTotal);
-    if (!cvIsNaN(centerJ)) {
+    if (!std::isnan(centerJ)) {
       float estimatedModuleSize = (float)stateCountTotal / 7.0f;
       bool found = false;
       size_t max = possibleCenters_.size();

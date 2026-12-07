@@ -32,8 +32,6 @@
 
 #include <LogAndTimer/Utils/Macros.hpp>
 
-#include <opencv2/core/fast_math.hpp>
-
 namespace pping {
 namespace qrcode {
 
@@ -106,7 +104,7 @@ Ref<AlignmentPattern> AlignmentPatternFinder::handlePossibleCenter(vector<int> &
   int stateCountTotal = stateCount[0] + stateCount[1] + stateCount[2];
   float centerJ = centerFromEnd(stateCount, (int)j);
   float centerI = crossCheckVertical(i, (int)centerJ, 2 * stateCount[1], stateCountTotal);
-  if ( !cvIsNaN( centerI ) ) {
+  if ( !std::isnan( centerI ) ) {
     float estimatedModuleSize = (float)(stateCount[0] + stateCount[1] + stateCount[2]) / 3.0f;
     int max = (int)possibleCenters_->size();
     for (int index = 0; index < max; index++) {
